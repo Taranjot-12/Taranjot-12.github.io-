@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taranjot Singh — HR & Operations Portfolio</title>
+<meta name="description" content="Taranjot Singh — HR & Accounts Assistant specializing in talent acquisition, payroll, and HR operations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1A2332;
+    --paper:#F7F4ED;
+    --gold:#B8924A;
+    --gold-dark:#8a6c33;
+    --slate:#5C6470;
+    --offwhite:#FDFCF9;
+    --line: rgba(26,35,50,0.14);
+    --line-strong: rgba(26,35,50,0.28);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+
+  /* ===== Nav ===== */
+  nav.topnav{
+    position:sticky; top:0; z-index:50;
+    background:var(--paper);
+    border-bottom:1px solid var(--line-strong);
+    padding:14px 8vw;
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+  }
+  .nav-brand{ font-weight:600; letter-spacing:0.02em;}
+  .nav-links{ display:flex; gap:26px;}
+  .nav-links a{ text-decoration:none; color:var(--slate); border-bottom:1px solid transparent; padding-bottom:2px;}
+  .nav-links a:hover{ color:var(--gold-dark); border-bottom-color:var(--gold);}
+  .nav-toggle{ display:none; background:none; border:1px solid var(--line-strong); border-radius:3px; padding:6px 10px; font-family:inherit; font-size:13px; cursor:pointer; color:var(--ink);}
+
+  /* ===== Masthead ===== */
+  header.masthead{
+    padding:64px 8vw 48px;
+    border-bottom:2px solid var(--ink);
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--gold-dark);
+    margin-bottom:18px;
+  }
+  h1.name{
+    font-family:'Lora',serif;
+    font-weight:700;
+    font-size:clamp(40px,6vw,68px);
+    line-height:1.05;
+    margin:0 0 10px;
+    letter-spacing:-0.01em;
+  }
+  .role-line{
+    font-size:18px;
+    color:var(--slate);
+    font-weight:500;
+    max-width:680px;
+    line-height:1.55;
+  }
+  .masthead-grid{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:40px;
+    flex-wrap:wrap;
+  }
+  .contact-block{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--ink);
+    text-align:right;
+    line-height:1.9;
+  }
+  .contact-block a{text-decoration:none; border-bottom:1px solid var(--line-strong);}
+  .contact-block a:hover{border-bottom-color:var(--gold); color:var(--gold-dark);}
+
+  .stat-row{
+    display:flex;
+    gap:0;
+    margin-top:36px;
+    border-top:1px solid var(--line-strong);
+    flex-wrap:wrap;
+  }
+  .stat{
+    flex:1; min-width:140px;
+    padding:18px 20px 0;
+    border-right:1px solid var(--line);
+  }
+  .stat:last-child{ border-right:none;}
+  .stat-num{ font-family:'Lora',serif; font-weight:700; font-size:28px; color:var(--gold-dark);}
+  .stat-label{ font-size:12px; color:var(--slate); font-family:'IBM Plex Mono',monospace; margin-top:2px;}
+
+  main{ padding:0 8vw; max-width:1100px; margin:0 auto;}
+
+  section{ padding:56px 0; border-bottom:1px solid var(--line); scroll-margin-top:64px;}
+  section:last-of-type{border-bottom:none;}
+
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:18px;
+    margin-bottom:34px;
+  }
+  .section-tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--gold-dark);
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    white-space:nowrap;
+  }
+  h2{
+    font-family:'Lora',serif;
+    font-weight:600;
+    font-size:clamp(24px,3vw,32px);
+    margin:0;
+  }
+  .section-line{ flex:1; height:1px; background:var(--line-strong); margin-top:6px;}
+
+  /* Summary */
+  .summary-text{
+    font-size:19px;
+    line-height:1.75;
+    max-width:780px;
+    color:var(--ink);
+  }
+  .summary-text strong{ color:var(--gold-dark); font-weight:600;}
+
+  /* Skills ledger table */
+  .skills-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:15px;
+  }
+  .skills-table tr{ border-bottom:1px solid var(--line);}
+  .skills-table tr:last-child{ border-bottom:none;}
+  .skills-table td{ padding:16px 12px; vertical-align:top;}
+  .skills-table td.cat{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--slate);
+    width:200px;
+    padding-left:0;
+  }
+  .skill-pill{
+    display:inline-block;
+    border:1px solid var(--line-strong);
+    border-radius:3px;
+    padding:5px 12px;
+    margin:3px 6px 3px 0;
+    font-size:14px;
+    background:var(--offwhite);
+  }
+
+  /* Experience */
+  .exp-item{
+    display:grid;
+    grid-template-columns:170px 1fr;
+    gap:28px;
+    padding:26px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .exp-item:last-child{ border-bottom:none;}
+  .exp-period{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--slate);
+    padding-top:4px;
+  }
+  .exp-role{
+    font-family:'Lora',serif;
+    font-weight:600;
+    font-size:19px;
+    margin:0 0 4px;
+  }
+  .exp-org{ color:var(--gold-dark); font-weight:600; font-size:15px; margin-bottom:10px;}
+  .exp-points{ margin:0; padding-left:20px; line-height:1.7; font-size:15px; color:var(--ink);}
+  .exp-points li{ margin-bottom:6px;}
+  .exp-subhead{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--gold-dark);
+    margin:16px 0 8px;
+  }
+
+  /* Project highlight card */
+  .project-card{
+    border:1px solid var(--line-strong);
+    background:var(--offwhite);
+    padding:28px 30px;
+    margin-bottom:20px;
+  }
+  .project-badge{
+    display:inline-block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--offwhite);
+    background:var(--gold-dark);
+    padding:4px 10px;
+    border-radius:3px;
+    margin-bottom:14px;
+  }
+  .project-title{
+    font-family:'Lora',serif;
+    font-weight:600;
+    font-size:20px;
+    margin:0 0 10px;
+  }
+  .project-desc{ font-size:15px; line-height:1.7; color:var(--ink); max-width:760px;}
+
+  /* Strengths grid */
+  .strengths-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:1px;
+    background:var(--line-strong);
+    border:1px solid var(--line-strong);
+  }
+  .strength-card{
+    background:var(--offwhite);
+    padding:26px 22px;
+  }
+  .strength-num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--gold-dark);
+    margin-bottom:10px;
+  }
+  .strength-title{
+    font-family:'Lora',serif;
+    font-weight:600;
+    font-size:17px;
+    margin-bottom:8px;
+  }
+  .strength-desc{ font-size:14px; color:var(--slate); line-height:1.6;}
+
+  /* Education */
+  .edu-item{ padding:18px 0; border-bottom:1px solid var(--line);}
+  .edu-item:last-child{border-bottom:none;}
+  .edu-degree{ font-family:'Lora',serif; font-weight:600; font-size:17px;}
+  .edu-school{ color:var(--gold-dark); font-size:14px; margin-top:2px;}
+  .edu-meta{ font-size:13px; color:var(--slate); margin-top:4px;}
+
+  /* Languages / interests */
+  .tag-row{ display:flex; flex-wrap:wrap; gap:10px;}
+  .lang-pill{
+    border:1px solid var(--line-strong);
+    border-radius:20px;
+    padding:7px 16px;
+    font-size:14px;
+    background:var(--offwhite);
+  }
+  .lang-pill .level{ color:var(--slate); font-size:12px; margin-left:6px;}
+
+  footer{
+    padding:40px 8vw 60px;
+    text-align:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--slate);
+    letter-spacing:0.04em;
+  }
+
+  @media (max-width:780px){
+    .nav-links{ display:none; }
+    .nav-toggle{ display:inline-block; }
+    nav.topnav.open .nav-links{
+      display:flex; position:absolute; top:48px; left:0; right:0;
+      background:var(--paper); border-bottom:1px solid var(--line-strong);
+      flex-direction:column; padding:16px 8vw; gap:14px;
+    }
+  }
+
+  @media (max-width:680px){
+    header.masthead{padding:44px 6vw 36px;}
+    .masthead-grid{flex-direction:column; align-items:flex-start;}
+    .contact-block{text-align:left;}
+    main{padding:0 6vw;}
+    .exp-item{grid-template-columns:1fr; gap:6px;}
+    .stat-row{flex-direction:column;}
+    .stat{ border-right:none; border-bottom:1px solid var(--line); padding-bottom:14px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav" id="topnav">
+  <span class="nav-brand">TARANJOT SINGH</span>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">Menu</button>
+  <div class="nav-links">
+    <a href="#summary">Profile</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+  </div>
+</nav>
+
+<header class="masthead">
+  <div class="masthead-grid">
+    <div>
+      <div class="eyebrow">Talent Acquisition · HR Operations · Manufacturing & Industrial HR</div>
+      <h1 class="name">Taranjot Singh</h1>
+      <p class="role-line">HR & Accounts Assistant building toward a Talent Acquisition / HR Generalist career — grounded in payroll, recruitment coordination, and employee records across a manufacturing environment.</p>
+    </div>
+    <div class="contact-block">
+      Ludhiana, Punjab<br>
+      <a href="mailto:Taranjot730@gmail.com">Taranjot730@gmail.com</a><br>
+      <a href="tel:+917814844768">+91 78148 44768</a>
+    </div>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat">
+      <div class="stat-num">25+</div>
+      <div class="stat-label">Hires assisted</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">150+</div>
+      <div class="stat-label">Employees on payroll</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">On-time payroll disbursement</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">GreenCo Gold</div>
+      <div class="stat-label">2026 — data & presentation support</div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section id="summary">
+    <div class="section-head">
+      <span class="section-tag">01 — Profile</span>
+      <h2>Summary</h2>
+      <div class="section-line"></div>
+    </div>
+    <p class="summary-text">
+      I'm an <strong>HR & Accounts Assistant</strong> with over a year of experience in a manufacturing environment, supporting end-to-end HR operations and talent acquisition. I've processed payroll for 150+ employees, coordinated onboarding for new hires every quarter, and contributed to 25+ successful hires through campus drives, candidate screening, and offer management. I'm currently completing a B.Com (Panjab University) focused on Human Resource Management and Business Law, and I'm working toward a dedicated Talent Acquisition or HR Generalist role.
+    </p>
+  </section>
+
+  <section id="experience">
+    <div class="section-head">
+      <span class="section-tag">02 — Record</span>
+      <h2>Experience</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-period">Apr 2025 – Present</div>
+      <div>
+        <div class="exp-role">HR & Accounts Assistant</div>
+        <div class="exp-org">Texla Plastics and Metals Pvt. Ltd., Ludhiana</div>
+
+        <div class="exp-subhead">Talent Acquisition & Recruitment</div>
+        <ul class="exp-points">
+          <li>Assisted in recruitment for 25+ hires across production, operations, and admin roles — coordinating documentation, candidate communication, and follow-ups.</li>
+          <li>Helped coordinate campus hiring drives with local colleges, managing student registration and on-the-spot coordination during selection days.</li>
+          <li>Supported initial screening of candidate profiles against JD criteria, flagging relevant applications for hiring manager review.</li>
+          <li>Drafted and issued offer letters, appointment letters, and joining kits for confirmed candidates.</li>
+          <li>Coordinated interview scheduling and candidate communication, including call letters and feedback updates.</li>
+          <li>Maintained a candidate tracker in MS Excel logging application status, interview outcomes, and joining dates.</li>
+          <li>Assisted new hire onboarding — collecting documents, scheduling inductions, helping reduce paperwork delays.</li>
+        </ul>
+
+        <div class="exp-subhead">HR Operations & Administration</div>
+        <ul class="exp-points">
+          <li>Processed monthly payroll for 150+ employees, achieving 100% on-time disbursement and cutting payroll discrepancies by ~20% through double-verification workflows.</li>
+          <li>Coordinated end-to-end onboarding for 10+ new hires per quarter, cutting average onboarding time by 2 days.</li>
+          <li>Maintained HR records and employee files for 50+ staff, ensuring 100% documentation compliance during internal audits.</li>
+          <li>Tracked attendance and managed leave records across 4 departments, reducing manual errors through standardized tracking sheets.</li>
+          <li>Drafted offer letters, warning notices, and internal memos, reducing response turnaround by 30%.</li>
+          <li>Assisted statutory compliance activities including PF/ESI data preparation, with zero penalties.</li>
+          <li>Coordinated with department heads on monthly headcount reporting and workforce planning inputs.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-period">Aug 2024 – Jan 2025</div>
+      <div>
+        <div class="exp-role">Admin Support / Computer Operator</div>
+        <div class="exp-org">Shree Maruti Courier Services, Ludhiana</div>
+        <ul class="exp-points">
+          <li>Managed data entry and operational records for 100+ daily transactions with 99%+ accuracy.</li>
+          <li>Handled 40+ inbound customer calls per day — communication skills directly transferable to candidate-facing recruitment.</li>
+          <li>Reorganized filing systems, reducing document retrieval time by ~50%.</li>
+          <li>Prepared daily and weekly reports for the branch supervisor, enabling on-time dispatch operations.</li>
+          <li>Coordinated with delivery staff and vendors for scheduling during peak periods.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-head">
+      <span class="section-tag">03 — Highlights</span>
+      <h2>Projects & Recognition</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="project-card">
+      <span class="project-badge">GreenCo Gold Award 2026</span>
+      <div class="project-title">GreenCo Sustainability Presentation & Data Handling</div>
+      <p class="project-desc">Built the presentation deck for the company's GreenCo certification submission and assisted in handling the underlying sustainability data — contributing to the organization achieving GreenCo Gold rating in 2026.</p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-head">
+      <span class="section-tag">04 — Capabilities</span>
+      <h2>Core Skills</h2>
+      <div class="section-line"></div>
+    </div>
+    <table class="skills-table">
+      <tr>
+        <td class="cat">Talent Acquisition</td>
+        <td>
+          <span class="skill-pill">End-to-End Recruitment</span>
+          <span class="skill-pill">Campus Hiring</span>
+          <span class="skill-pill">Candidate Screening & Shortlisting</span>
+          <span class="skill-pill">Volume Hiring</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="cat">Candidate Management</td>
+        <td>
+          <span class="skill-pill">Offer Management</span>
+          <span class="skill-pill">Interview Coordination</span>
+          <span class="skill-pill">Onboarding</span>
+          <span class="skill-pill">Candidate Communication</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="cat">HR Operations</td>
+        <td>
+          <span class="skill-pill">Payroll Processing</span>
+          <span class="skill-pill">Attendance & Leave</span>
+          <span class="skill-pill">Employee Records</span>
+          <span class="skill-pill">Statutory Compliance (PF/ESI)</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="cat">Administration</td>
+        <td>
+          <span class="skill-pill">MIS Reporting</span>
+          <span class="skill-pill">Data Entry</span>
+          <span class="skill-pill">Document Management</span>
+          <span class="skill-pill">Vendor Coordination</span>
+          <span class="skill-pill">Multi-dept Support</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="cat">Communication</td>
+        <td>
+          <span class="skill-pill">Professional Email & Phone</span>
+          <span class="skill-pill">Stakeholder Coordination</span>
+          <span class="skill-pill">Notice Drafting</span>
+          <span class="skill-pill">Active Listening</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="cat">Tools & Tech</td>
+        <td>
+          <span class="skill-pill">MS Excel</span>
+          <span class="skill-pill">MS Word</span>
+          <span class="skill-pill">Outlook</span>
+          <span class="skill-pill">Google Workspace</span>
+          <span class="skill-pill">Basic HRMS</span>
+          <span class="skill-pill">Tally Prime</span>
+        </td>
+      </tr>
+    </table>
+  </section>
+
+  <section id="strengths">
+    <div class="section-head">
+      <span class="section-tag">05 — Fit</span>
+      <h2>Professional Strengths</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="strengths-grid">
+      <div class="strength-card">
+        <div class="strength-num">A</div>
+        <div class="strength-title">Detail in records & payroll</div>
+        <div class="strength-desc">High attention to detail across payroll, employee files, and audit-ready documentation.</div>
+      </div>
+      <div class="strength-card">
+        <div class="strength-num">B</div>
+        <div class="strength-title">Confidential by default</div>
+        <div class="strength-desc">Comfortable handling sensitive employee and candidate information with discretion.</div>
+      </div>
+      <div class="strength-card">
+        <div class="strength-num">C</div>
+        <div class="strength-title">Proactive under deadlines</div>
+        <div class="strength-desc">Problem-solves ahead of crunches rather than reacting to them — payroll cycles, audits, hiring drives.</div>
+      </div>
+      <div class="strength-card">
+        <div class="strength-num">D</div>
+        <div class="strength-title">Fast adoption of new tools</div>
+        <div class="strength-desc">Quick to pick up new HR systems and processes — from Excel-based trackers to HRMS platforms.</div>
+      </div>
+      <div class="strength-card">
+        <div class="strength-num">E</div>
+        <div class="strength-title">Cross-department coordination</div>
+        <div class="strength-desc">Worked across production, operations, and admin to keep hiring and records aligned.</div>
+      </div>
+      <div class="strength-card">
+        <div class="strength-num">F</div>
+        <div class="strength-title">People-first interaction style</div>
+        <div class="strength-desc">Empathy-driven approach to both employee support and candidate experience.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="section-head">
+      <span class="section-tag">06 — Foundation</span>
+      <h2>Education</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-degree">Bachelor of Commerce (B.Com)</div>
+      <div class="edu-school">Panjab University, Chandigarh — In Progress</div>
+      <div class="edu-meta">Relevant coursework: Human Resource Management, Business Law, Organizational Behavior, Business Economics, Financial Accounting, Marketing Management</div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-degree">Senior Secondary (XII) & Secondary (X)</div>
+      <div class="edu-school">Guru Nanak International Public School, Ludhiana</div>
+    </div>
+  </section>
+
+  <section id="languages">
+    <div class="section-head">
+      <span class="section-tag">07 — Languages</span>
+      <h2>Languages</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="tag-row">
+      <span class="lang-pill">Punjabi <span class="level">Native</span></span>
+      <span class="lang-pill">English <span class="level">Professional</span></span>
+      <span class="lang-pill">Hindi <span class="level">Conversational</span></span>
+    </div>
+  </section>
+
+  <section id="interests">
+    <div class="section-head">
+      <span class="section-tag">08 — Outside Work</span>
+      <h2>Interests</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="tag-row">
+      <span class="lang-pill">Fitness & Gym</span>
+      <span class="lang-pill">Reading & Self-Development</span>
+      <span class="lang-pill">Travelling</span>
+      <span class="lang-pill">Cooking</span>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  TARANJOT SINGH — LUDHIANA, PUNJAB — UPDATED 2026
+</footer>
+
+<script>
+  document.getElementById('navToggle').addEventListener('click', function(){
+    document.getElementById('topnav').classList.toggle('open');
+  });
+</script>
+
+</body>
+</html>
